@@ -70,11 +70,11 @@ export function App() {
               whoami
             </p>
             <h1>
-              Desenvolvo software, com ênfase no <em className="marked">back-end</em>.
+              Escrevo o <em className="marked">back-end</em> e, às vezes, o <em>kernel</em>.
             </h1>
             <p className="lead">
-              Sou o André, estudante de Engenharia da Computação. Construo APIs em Java e Go, interfaces em React e
-              ferramentas para Linux.
+              Sou o André, estudante de Engenharia da Computação. Gosto de software no geral, da web ao desktop e às
+              ferramentas.
             </p>
             <p className="place">São Paulo, Brasil. Em busca de estágio em TI.</p>
             <div className="actions">
