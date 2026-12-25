@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { siGithub } from 'simple-icons'
-import { Crosshair } from './components/Crosshair'
 import { GardenFigure } from './components/GardenFigure'
 import { Arrow, Icon } from './components/Icon'
 import { ProjectCard } from './components/ProjectCard'
@@ -8,10 +7,10 @@ import { about, links, projects, record } from './data/content'
 import { stack } from './data/stack'
 
 const sections = [
-  { id: 'sobre', nav: 'Sobre', title: 'Sobre mim' },
-  { id: 'stack', nav: 'Stack', title: 'Stack' },
-  { id: 'projetos', nav: 'Projetos', title: 'Projetos' },
-  { id: 'contato', nav: 'Contato', title: 'Contato' },
+  { id: 'sobre', nav: 'Sobre', title: 'Sobre mim', command: 'cat sobre.md' },
+  { id: 'stack', nav: 'Stack', title: 'Stack', command: 'ls stack/' },
+  { id: 'projetos', nav: 'Projetos', title: 'Projetos', command: 'ls projetos/' },
+  { id: 'contato', nav: 'Contato', title: 'Contato', command: 'cat contatos.txt' },
 ]
 
 const contacts = [
@@ -29,19 +28,14 @@ const contacts = [
 ]
 
 function Section({ index, children }: { index: number; children: ReactNode }) {
-  const { id, title } = sections[index]
+  const { id, title, command } = sections[index]
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <header className="section-head">
-        <span className="outline-number" aria-hidden="true">
-          0{index + 1}
-        </span>
-        <div>
-          <p className="label">
-            Folha 0{index + 1} / 0{sections.length}
-          </p>
-          <h2 id={`${id}-title`}>{title}</h2>
-        </div>
+        <p className="prompt" aria-hidden="true">
+          {command}
+        </p>
+        <h2 id={`${id}-title`}>{title}</h2>
       </header>
       {children}
     </section>
@@ -54,11 +48,10 @@ export function App() {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <Crosshair />
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a className="brand" href="#inicio">
-            André Dias<span>.</span>
+            André Dias<span aria-hidden="true" />
           </a>
           <nav aria-label="Seções">
             {sections.map(({ id, nav }) => (
@@ -73,12 +66,12 @@ export function App() {
       <main id="conteudo" className="wrap">
         <div id="inicio" className="hero">
           <div>
+            <p className="prompt" aria-hidden="true">
+              whoami
+            </p>
             <h1>
               Escrevo o <em className="marked">back-end</em> e, às vezes, o <em>kernel</em>.
             </h1>
-            <p className="dimension">
-              <span>Do ESP32 à nuvem</span>
-            </p>
             <p className="lead">
               Sou o André, estudante de Engenharia da Computação. Construo APIs em Java e Go, ferramentas para Linux e
               sistemas embarcados.
@@ -126,7 +119,7 @@ export function App() {
           <div className="sheet stack">
             {stack.map(({ group, items, studying }) => (
               <div key={group} className="stack-row" data-studying={studying}>
-                <h3 className="label">{group}</h3>
+                <h3 className="label">{group.toLowerCase()}/</h3>
                 <ul>
                   {items.map(({ name, path, line }) => (
                     <li key={name}>
@@ -142,8 +135,8 @@ export function App() {
 
         <Section index={2}>
           <div className="projects">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.title} project={project} number={index + 1} />
+            {projects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
             ))}
           </div>
         </Section>

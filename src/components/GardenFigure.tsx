@@ -53,12 +53,13 @@ export function GardenFigure() {
   const hidden = state.buffer.length - VISIBLE_ITEMS
 
   return (
-    <figure className="sheet figure">
-      <span className="stamp figure-stamp">Pode clicar</span>
-      <figcaption className="figure-head">
-        <span>Fig. 1: garden</span>
-        <span>Worker pool em Go</span>
+    <figure className="sheet figure term">
+      <figcaption className="window-bar">
+        <span>~/garden</span>
+        <span>worker pool em Go</span>
       </figcaption>
+
+      <p className="prompt">go run .</p>
 
       <div className="figure-actions">
         <button className="button button-solid" type="button" onClick={() => dispatch({ type: 'push', count: 1 })}>
@@ -93,7 +94,7 @@ export function GardenFigure() {
       </p>
       <p className="figure-foot">
         <span>Itens processados: {state.done}</span>
-        <span>Simulação no navegador</span>
+        <span>Clique em Push para testar</span>
       </p>
     </figure>
   )

@@ -35,4 +35,4 @@ To add a repository, list it in `repos.json` and add a project with the same `re
 
 ## Credits
 
-The visual design is inspired by the portfolio of Arthur Duarte.
+The visual design is inspired by the portfolio of [Arthur Duarte](https://github.com/ad2486).

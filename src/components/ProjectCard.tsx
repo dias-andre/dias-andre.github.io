@@ -38,7 +38,7 @@ function Languages({ languages }: { languages: Repo['languages'] }) {
   )
 }
 
-export function ProjectCard({ project, number }: { project: Project; number: number }) {
+export function ProjectCard({ project }: { project: Project }) {
   const repo = project.repo ? repos[project.repo] : undefined
   const facts: [string, string][] = project.facts ? [...project.facts] : []
   if (repo) {
@@ -48,13 +48,11 @@ export function ProjectCard({ project, number }: { project: Project; number: num
 
   return (
     <article className="sheet project">
+      <div className="window-bar">
+        <span>~/projetos/{project.repo ?? 'etec'}</span>
+        {project.stamp && <span className="badge">[{project.stamp.toLowerCase()}]</span>}
+      </div>
       <div className="project-main">
-        <div className="project-top">
-          <span className="outline-number" aria-hidden="true">
-            {String(number).padStart(2, '0')}
-          </span>
-          {project.stamp && <span className="stamp">{project.stamp}</span>}
-        </div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ul className="tags">
@@ -69,7 +67,7 @@ export function ProjectCard({ project, number }: { project: Project; number: num
         )}
       </div>
       <div className="spec">
-        <h4>{repo ? 'Dados do GitHub' : 'Ficha do projeto'}</h4>
+        <h4 className="prompt">{repo ? 'git log --stat' : 'cat ficha.txt'}</h4>
         {repo && <Languages languages={repo.languages} />}
         <dl>
           {facts.map(([term, value]) => (
