@@ -157,7 +157,15 @@ export function App() {
         </Section>
       </main>
 
-      <footer className="wrap footer">André Dias, São Paulo</footer>
+      <footer className="wrap footer">
+        <p>
+          André Dias, São Paulo. Visual inspirado no{' '}
+          <a href="https://arthur-duarte-portfolio.com.br/pt/#top">portfólio de Arthur Duarte</a>.
+        </p>
+        <a className="button" href="#inicio">
+          Voltar ao topo <Icon line path="M12 20V4M5 11l7-7 7 7" />
+        </a>
+      </footer>
     </>
   )
 }
