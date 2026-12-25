@@ -1,0 +1,34 @@
+# Portfolio
+
+Personal portfolio of André Dias, built with React and Vite and prerendered to static HTML. The page content is in Portuguese.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+To show an e-mail address in the contact section, copy `.env.example` to `.env.local` and set `VITE_CONTACT_EMAIL`. Hosting services need the same variable at build time.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The build refreshes the GitHub data, checks types, bundles the site and writes the rendered page to `dist/`, which any static host can serve.
+
+## Content
+
+| File | What it holds |
+| --- | --- |
+| `src/data/content.ts` | Links, biography, awards and projects |
+| `src/data/stack.ts` | Technologies |
+| `src/data/repos.json` | GitHub user and the repositories to read |
+| `src/data/github.json` | Generated snapshot of the GitHub data |
+
+To add a repository, list it in `repos.json` and add a project with the same `repo` name to `content.ts`.
+
+`npm run github` updates only the snapshot. If GitHub is unavailable, the build uses the last one. `GITHUB_TOKEN` is optional and raises the API rate limit.

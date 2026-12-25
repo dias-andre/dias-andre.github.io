@@ -1,0 +1,56 @@
+{
+  "shield": {
+    "url": "https://github.com/dias-andre/shield",
+    "stars": 0,
+    "createdAt": "2026-02-20T00:05:51Z",
+    "pushedAt": "2026-12-11T22:38:22Z",
+    "languages": {
+      "Go": 251298,
+      "Shell": 20050,
+      "Makefile": 1439,
+      "Dockerfile": 1073
+    }
+  },
+  "garden": {
+    "url": "https://github.com/dias-andre/garden",
+    "stars": 0,
+    "createdAt": "2026-08-31T18:35:40Z",
+    "pushedAt": "2026-12-24T19:57:15Z",
+    "languages": {
+      "Go": 63395
+    }
+  },
+  "garden-send": {
+    "url": "https://github.com/dias-andre/garden-send",
+    "stars": 0,
+    "createdAt": "2026-12-24T18:59:59Z",
+    "pushedAt": "2026-12-24T21:30:47Z",
+    "languages": {
+      "Go": 56280,
+      "Dockerfile": 321
+    }
+  },
+  "beedle-deals": {
+    "url": "https://github.com/dias-andre/beedle-deals",
+    "stars": 0,
+    "createdAt": "2026-04-30T17:54:55Z",
+    "pushedAt": "2026-12-18T21:21:49Z",
+    "languages": {
+      "Java": 65227,
+      "Dockerfile": 530,
+      "Shell": 137
+    }
+  },
+  "my-own-kernel": {
+    "url": "https://github.com/dias-andre/my-own-kernel",
+    "stars": 10,
+    "createdAt": "2024-05-29T23:15:36Z",
+    "pushedAt": "2026-11-04T19:57:37Z",
+    "languages": {
+      "Zig": 109496,
+      "Assembly": 4538,
+      "Makefile": 1803,
+      "Linker Script": 452
+    }
+  }
+}
