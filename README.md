@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of André Dias, built with React and Vite and prerendered to static HTML. The page content is in Portuguese.
+Personal portfolio of André Dias, built with React and Vite and prerendered to static HTML. The page is available in Portuguese (`/`) and English (`/en/`).
 
 ## Development
 
@@ -28,6 +28,8 @@ The build refreshes the GitHub data, checks types, bundles the site and writes t
 | `src/data/stack.ts` | Technologies |
 | `src/data/repos.json` | GitHub user and the repositories to read |
 | `src/data/github.json` | Generated snapshot of the GitHub data |
+
+Texts that differ by language are written as `{ pt, en }`; a plain string is used for both.
 
 To add a repository, list it in `repos.json` and add a project with the same `repo` name to `content.ts`.
 

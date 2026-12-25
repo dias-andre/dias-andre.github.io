@@ -2,6 +2,7 @@ import {
   siC, siCloudflare, siCplusplus, siDocker, siFastify, siGit, siGithubactions, siGo, siGooglecloud, siLinux, siMongodb, siMysql, siNextdotjs, siNodedotjs, siOpenjdk, siPodman,
   siPostgresql, siReact, siRust, siShadcnui, siSpringboot, siTailwindcss, siTypescript, siZig, siZod,
 } from 'simple-icons'
+import type { Text } from '../i18n'
 
 // Line icons for concepts and for brands that simple-icons does not include.
 const database = 'M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0V6c0 4 16 4 16 0M4 12c0 4 16 4 16 0'
@@ -11,11 +12,11 @@ const pipeline = 'M3 6h5v5H3zM16 6h5v5h-5zM9.5 16h5v5h-5zM8 8.5h8M5.5 11v7.5h4M1
 
 const terminal = 'M3 5h18v14H3zM7 9l3 3-3 3M13 15h4'
 
-type Item = { name: string; path: string; line?: boolean }
+type Item = { name: Text; path: string; line?: boolean }
 
-export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
+export const stack: { group: Text; studying?: boolean; items: Item[] }[] = [
   {
-    group: 'Linguagens',
+    group: { pt: 'Linguagens', en: 'Languages' },
     items: [
       { name: 'Java', path: siOpenjdk.path },
       { name: 'Go', path: siGo.path },
@@ -33,7 +34,7 @@ export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
       { name: 'Node.js', path: siNodedotjs.path },
       { name: 'Fastify', path: siFastify.path },
       { name: 'Zod', path: siZod.path },
-      { name: 'APIs REST', path: braces, line: true },
+      { name: { pt: 'APIs REST', en: 'REST APIs' }, path: braces, line: true },
       { name: 'PostgreSQL', path: siPostgresql.path },
       { name: 'MySQL', path: siMysql.path },
       { name: 'MongoDB', path: siMongodb.path },
@@ -63,10 +64,10 @@ export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
     ],
   },
   {
-    group: 'Estudando',
+    group: { pt: 'Estudando', en: 'Studying' },
     studying: true,
     items: [
-      { name: 'Engenharia de Dados', path: pipeline, line: true },
+      { name: { pt: 'Engenharia de Dados', en: 'Data Engineering' }, path: pipeline, line: true },
       { name: 'Google Cloud', path: siGooglecloud.path },
       { name: 'Azure', path: cloud, line: true },
     ],

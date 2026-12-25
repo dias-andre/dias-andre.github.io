@@ -1,19 +1,29 @@
 import type { Project } from '../data/content'
 import github from '../data/github.json'
+import { useLang, type Lang } from '../i18n'
 import { Arrow } from './Icon'
 
 type Repo = { url: string; stars: number; createdAt: string; pushedAt: string; languages: Record<string, number> }
 const repos = github as unknown as Record<string, Repo>
 
-const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
-const percent = (share: number) => `${(share * 100).toFixed(1).replace('.0', '').replace('.', ',')}%`
+// Written by hand so the server and the browser render exactly the same text.
+const months: Record<Lang, string[]> = {
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+}
 
-function formatMonth(iso: string) {
+function percent(share: number, lang: Lang) {
+  const value = (share * 100).toFixed(1).replace('.0', '')
+  return `${lang === 'pt' ? value.replace('.', ',') : value}%`
+}
+
+function formatMonth(iso: string, lang: Lang) {
   const date = new Date(iso)
-  return `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`
+  return `${months[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`
 }
 
 function Languages({ languages }: { languages: Repo['languages'] }) {
+  const { lang } = useLang()
   const total = Object.values(languages).reduce((sum, bytes) => sum + bytes, 0)
   const shares = Object.entries(languages)
     .map(([name, bytes]) => ({ name, share: bytes / total }))
@@ -30,7 +40,7 @@ function Languages({ languages }: { languages: Repo['languages'] }) {
       <ul>
         {shares.map(({ name, share }) => (
           <li key={name}>
-            {name} {percent(share)}
+            {name} {percent(share, lang)}
           </li>
         ))}
       </ul>
@@ -39,35 +49,40 @@ function Languages({ languages }: { languages: Repo['languages'] }) {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { lang, t } = useLang()
   const repo = project.repo ? repos[project.repo] : undefined
-  const facts: [string, string][] = project.facts ? [...project.facts] : []
+  const title = t(project.title)
+  const facts = (project.facts ?? []).map(([term, value]): [string, string] => [t(term), t(value)])
   if (repo) {
-    facts.push(['Criado em', formatMonth(repo.createdAt)], ['Último push', formatMonth(repo.pushedAt)])
-    if (repo.stars > 0) facts.push(['Estrelas', String(repo.stars)])
+    facts.push(
+      [t({ pt: 'Criado em', en: 'Created' }), formatMonth(repo.createdAt, lang)],
+      [t({ pt: 'Último push', en: 'Last push' }), formatMonth(repo.pushedAt, lang)],
+    )
+    if (repo.stars > 0) facts.push([t({ pt: 'Estrelas', en: 'Stars' }), String(repo.stars)])
   }
 
   return (
     <article className="sheet project">
       <div className="window-bar">
         <span>~/projetos/{project.repo ?? 'etec'}</span>
-        {project.stamp && <span className="badge">[{project.stamp.toLowerCase()}]</span>}
+        {project.stamp && <span className="badge">[{t(project.stamp).toLowerCase()}]</span>}
       </div>
       <div className="project-main">
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
+        <h3>{title}</h3>
+        <p>{t(project.description)}</p>
         <ul className="tags">
           {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+            <li key={t(tag)}>{t(tag)}</li>
           ))}
         </ul>
         {repo && (
-          <a className="project-link" href={repo.url} aria-label={`Ver código de ${project.title}`}>
-            Ver código <Arrow />
+          <a className="project-link" href={repo.url} aria-label={t({ pt: `Ver código de ${title}`, en: `View the code of ${title}` })}>
+            {t({ pt: 'Ver código', en: 'View code' })} <Arrow />
           </a>
         )}
       </div>
       <div className="spec">
-        <h4 className="prompt">{repo ? 'git log --stat' : 'cat ficha.txt'}</h4>
+        <h4 className="prompt">{repo ? 'git log --stat' : t({ pt: 'cat ficha.txt', en: 'cat facts.txt' })}</h4>
         {repo && <Languages languages={repo.languages} />}
         <dl>
           {facts.map(([term, value]) => (

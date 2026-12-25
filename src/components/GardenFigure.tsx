@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer } from 'react'
+import { useLang } from '../i18n'
 
 const WORKERS = 3
 const VISIBLE_ITEMS = 12
@@ -29,6 +30,7 @@ function reducer(state: State, action: Action): State {
 type WorkerProps = { index: number; job: number | null; onFinish: (worker: number) => void }
 
 function Worker({ index, job, onFinish }: WorkerProps) {
+  const { t } = useLang()
   // Workers have different speeds, so they do not finish in lockstep.
   const duration = 1100 + index * 350
 
@@ -41,13 +43,14 @@ function Worker({ index, job, onFinish }: WorkerProps) {
   return (
     <div className="node worker" data-busy={job !== null || undefined}>
       <strong>worker {index + 1}</strong>
-      <span>{job === null ? 'livre' : `item ${job}`}</span>
+      <span>{job === null ? t({ pt: 'livre', en: 'idle' }) : `item ${job}`}</span>
       {job !== null && <i key={job} style={{ animationDuration: `${duration}ms` }} />}
     </div>
   )
 }
 
 export function GardenFigure() {
+  const { t } = useLang()
   const [state, dispatch] = useReducer(reducer, initial)
   const finish = useCallback((worker: number) => dispatch({ type: 'finish', worker }), [])
   const hidden = state.buffer.length - VISIBLE_ITEMS
@@ -56,7 +59,7 @@ export function GardenFigure() {
     <figure className="sheet figure term">
       <figcaption className="window-bar">
         <span>~/garden</span>
-        <span>worker pool em Go</span>
+        <span>{t({ pt: 'worker pool em Go', en: 'worker pool in Go' })}</span>
       </figcaption>
 
       <p className="prompt">go run .</p>
@@ -66,14 +69,14 @@ export function GardenFigure() {
           Push(item)
         </button>
         <button className="button" type="button" onClick={() => dispatch({ type: 'push', count: 10 })}>
-          Push de 10 itens
+          {t({ pt: 'Push de 10 itens', en: 'Push 10 items' })}
         </button>
       </div>
       <div className="wire" />
 
       <div className="node buffer">
         <strong>buffer []T</strong>
-        <div className="slots" role="img" aria-label={`${state.buffer.length} itens na fila`}>
+        <div className="slots" role="img" aria-label={t({ pt: `${state.buffer.length} itens na fila`, en: `${state.buffer.length} items queued` })}>
           {Array.from({ length: VISIBLE_ITEMS }, (_, i) => (
             <b key={i} data-full={i < state.buffer.length || undefined} />
           ))}
@@ -90,11 +93,16 @@ export function GardenFigure() {
       </div>
 
       <p className="figure-note">
-        Push nunca bloqueia: o buffer absorve a rajada e os três workers seguem no próprio ritmo.
+        {t({
+          pt: 'Push nunca bloqueia: o buffer absorve a rajada e os três workers seguem no próprio ritmo.',
+          en: 'Push never blocks: the buffer absorbs the burst and the three workers go at their own pace.',
+        })}
       </p>
       <p className="figure-foot">
-        <span>Itens processados: {state.done}</span>
-        <span>Clique em Push para testar</span>
+        <span>
+          {t({ pt: 'Itens processados', en: 'Items processed' })}: {state.done}
+        </span>
+        <span>{t({ pt: 'Clique em Push para testar', en: 'Click Push to try it' })}</span>
       </p>
     </figure>
   )
