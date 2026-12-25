@@ -140,7 +140,18 @@ a { color: inherit; }
 .hero em { color: var(--accent); white-space: nowrap; }
 .marked { background: linear-gradient(transparent 68%, var(--shade) 68%); }
 
-.lead { max-width: 34em; color: var(--ink-soft); }
+.lead { max-width: 34em; }
+
+/* Clears the dots behind the introduction, so they do not compete with the text. */
+.hero > div { position: relative; z-index: 0; }
+.hero > div::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -5rem;
+  background: radial-gradient(closest-side, var(--paper) 68%, transparent);
+  pointer-events: none;
+}
 .place { margin-top: 0.75rem; color: var(--ink-soft); font: 400 0.8125rem/1.6 var(--mono); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.75rem; }
 
@@ -237,6 +248,7 @@ a { color: inherit; }
   .hero, .about, .project { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 3.5rem; min-height: 0; padding-block: 3.5rem; }
   .about { gap: 2.5rem; }
+  .hero > div::before { inset: -2.5rem -1.125rem; background: linear-gradient(transparent, var(--paper) 2.5rem calc(100% - 2.5rem), transparent); }
 }
 
 @media (max-width: 560px) {
