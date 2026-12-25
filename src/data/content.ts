@@ -6,8 +6,8 @@ export const links = {
 }
 
 export const about = [
-  'Curso Engenharia da Computação na Universidade São Judas Tadeu e sou técnico em Desenvolvimento de Sistemas pela ETEC de Taboão da Serra. Procuro um estágio na área de TI.',
-  'Meu foco é o back-end: APIs REST em Java com Spring Boot e em Go, com autenticação, bancos SQL e MongoDB e deploy na AWS. Também programo o outro lado do fio, com C/C++ e ESP32 ligados a um back-end para monitorar ambientes e disparar alertas.',
+  'Sou desenvolvedor de software, com ênfase no back-end, e estudante de Engenharia da Computação. Procuro um estágio na área de TI.',
+  'No back-end, construo APIs REST em Java com Spring Boot e em Go, com autenticação, bancos relacionais e não relacionais e deploy em ambiente cloud. No front-end, trabalho com React, Next.js e TypeScript.',
   'O próximo passo é a Engenharia de Dados. Estou estudando pipelines, modelagem em larga escala e processamento distribuído, e pretendo tirar certificações de nuvem.',
 ]
 

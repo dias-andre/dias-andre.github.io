@@ -1,6 +1,6 @@
 import {
-  siC, siCplusplus, siDocker, siEspressif, siGit, siGithubactions, siGo, siGooglecloud,
-  siLinux, siMongodb, siOpenjdk, siPostgresql, siRust, siSpringboot, siZig,
+  siDocker, siGit, siGithubactions, siGo, siGooglecloud, siLinux, siMongodb, siNextdotjs, siOpenjdk,
+  siPostgresql, siReact, siRust, siShadcnui, siSpringboot, siTailwindcss, siTypescript, siZig,
 } from 'simple-icons'
 
 // Line icons for concepts and for brands that simple-icons does not include.
@@ -17,8 +17,6 @@ export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
     items: [
       { name: 'Java', path: siOpenjdk.path },
       { name: 'Go', path: siGo.path },
-      { name: 'C', path: siC.path },
-      { name: 'C++', path: siCplusplus.path },
       { name: 'SQL', path: database, line: true },
       { name: 'Zig', path: siZig.path },
     ],
@@ -33,6 +31,16 @@ export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
     ],
   },
   {
+    group: 'Front-end',
+    items: [
+      { name: 'React', path: siReact.path },
+      { name: 'Next.js', path: siNextdotjs.path },
+      { name: 'TypeScript', path: siTypescript.path },
+      { name: 'Tailwind CSS', path: siTailwindcss.path },
+      { name: 'shadcn/ui', path: siShadcnui.path },
+    ],
+  },
+  {
     group: 'Infra',
     items: [
       { name: 'Linux', path: siLinux.path },
@@ -42,7 +50,6 @@ export const stack: { group: string; studying?: boolean; items: Item[] }[] = [
       { name: 'Git', path: siGit.path },
     ],
   },
-  { group: 'Embarcados', items: [{ name: 'ESP32', path: siEspressif.path }] },
   {
     group: 'Estudando',
     studying: true,
