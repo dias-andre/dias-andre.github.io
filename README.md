@@ -32,3 +32,7 @@ The build refreshes the GitHub data, checks types, bundles the site and writes t
 To add a repository, list it in `repos.json` and add a project with the same `repo` name to `content.ts`.
 
 `npm run github` updates only the snapshot. If GitHub is unavailable, the build uses the last one. `GITHUB_TOKEN` is optional and raises the API rate limit.
+
+## Credits
+
+The visual design is inspired by the portfolio of Arthur Duarte.
