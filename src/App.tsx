@@ -106,7 +106,7 @@ function Page() {
               whoami
             </p>
             <h1>
-              {t({ pt: 'Escrevo o', en: 'I write the' })} <em className="marked">back-end</em>{' '}
+              {t({ pt: 'Construo o', en: 'I build the' })} <em className="marked">back-end</em>{' '}
               {t({ pt: 'e, às vezes, o', en: 'and, sometimes, the' })} <em>kernel</em>.
             </h1>
             <p className="lead">
