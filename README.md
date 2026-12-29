@@ -20,6 +20,15 @@ npm run preview
 
 The build refreshes the GitHub data, checks types, bundles the site and writes the rendered page to `dist/`, which any static host can serve.
 
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`, which can also be run by hand from the Actions tab.
+
+In the repository settings:
+
+- **Pages → Build and deployment → Source** must be **GitHub Actions**.
+- To show the e-mail address, add an Actions variable named `VITE_CONTACT_EMAIL` under **Secrets and variables → Actions → Variables**.
+
 ## Content
 
 | File | What it holds |
