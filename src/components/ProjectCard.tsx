@@ -50,21 +50,18 @@ function Languages({ languages }: { languages: Repo['languages'] }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   const { lang, t } = useLang()
-  const repo = project.repo ? repos[project.repo] : undefined
+  const repo = repos[project.repo]
   const title = t(project.title)
-  const facts = (project.facts ?? []).map(([term, value]): [string, string] => [t(term), t(value)])
-  if (repo) {
-    facts.push(
-      [t({ pt: 'Criado em', en: 'Created' }), formatMonth(repo.createdAt, lang)],
-      [t({ pt: 'Último push', en: 'Last push' }), formatMonth(repo.pushedAt, lang)],
-    )
-    if (repo.stars > 0) facts.push([t({ pt: 'Estrelas', en: 'Stars' }), String(repo.stars)])
-  }
+  const facts: [string, string][] = [
+    [t({ pt: 'Criado em', en: 'Created' }), formatMonth(repo.createdAt, lang)],
+    [t({ pt: 'Último push', en: 'Last push' }), formatMonth(repo.pushedAt, lang)],
+  ]
+  if (repo.stars > 0) facts.push([t({ pt: 'Estrelas', en: 'Stars' }), String(repo.stars)])
 
   return (
     <article className="sheet project">
       <div className="window-bar">
-        <span>~/projetos/{project.repo ?? 'etec'}</span>
+        <span>~/projetos/{project.repo}</span>
         {project.stamp && <span className="badge">[{t(project.stamp).toLowerCase()}]</span>}
       </div>
       <div className="project-main">
@@ -75,15 +72,13 @@ export function ProjectCard({ project }: { project: Project }) {
             <li key={t(tag)}>{t(tag)}</li>
           ))}
         </ul>
-        {repo && (
-          <a className="project-link" href={repo.url} aria-label={t({ pt: `Ver código de ${title}`, en: `View the code of ${title}` })}>
-            {t({ pt: 'Ver código', en: 'View code' })} <Arrow />
-          </a>
-        )}
+        <a className="project-link" href={repo.url} aria-label={t({ pt: `Ver código de ${title}`, en: `View the code of ${title}` })}>
+          {t({ pt: 'Ver código', en: 'View code' })} <Arrow />
+        </a>
       </div>
       <div className="spec">
-        <h4 className="prompt">{repo ? 'git log --stat' : t({ pt: 'cat ficha.txt', en: 'cat facts.txt' })}</h4>
-        {repo && <Languages languages={repo.languages} />}
+        <h4 className="prompt">git log --stat</h4>
+        <Languages languages={repo.languages} />
         <dl>
           {facts.map(([term, value]) => (
             <div key={term}>

@@ -74,14 +74,8 @@ export type Project = {
   tags: Text[]
   stamp?: Text
   /** Repository name in repos.json; the card shows its GitHub data. */
-  repo?: string
-  /** Facts for projects without a public repository. */
-  facts?: [Text, Text][]
+  repo: string
 }
-
-const team: [Text, Text] = [{ pt: 'Contexto', en: 'Context' }, { pt: 'ETEC, em equipe', en: 'ETEC, team project' }]
-const year: [Text, Text] = [{ pt: 'Ano', en: 'Year' }, '2025']
-const role: Text = { pt: 'Meu papel', en: 'My role' }
 
 export const projects: Project[] = [
   {
@@ -131,40 +125,5 @@ export const projects: Project[] = [
       en: 'An x86_64 kernel written to understand how a computer boots and how the system talks to the hardware. It boots through UEFI and has paging, interrupts, memory management, a scheduler and system calls. It started in C and moved to Zig. I had to leave the project because other projects and academic life were demanding my time.',
     },
     tags: ['Zig', 'Assembly', 'x86_64', 'UEFI', 'QEMU'],
-  },
-  {
-    title: { pt: 'Prevenção a incêndios com IoT', en: 'IoT fire prevention' },
-    stamp: { pt: 'Bronze na OBT', en: 'Bronze at OBT' },
-    description: {
-      pt: 'Sistema da equipe Ignis Zero que monitora ambientes e envia alertas em tempo real, com um microcontrolador ESP32, back-end em PHP e app em React Native. Liderei a apresentação do projeto diante da banca.',
-      en: 'A system by team Ignis Zero that monitors spaces and sends real-time alerts, with an ESP32 microcontroller, a PHP back end and a React Native app. I led the project presentation to the judges.',
-    },
-    tags: ['ESP32', 'PHP', 'React Native'],
-    facts: [
-      team,
-      year,
-      [role, { pt: 'Liderança da apresentação', en: 'Presentation lead' }],
-      ['OBT 2025', 'Bronze'],
-      ['App Challenge', { pt: '3º lugar', en: '3rd place' }],
-    ],
-  },
-  {
-    title: 'P.E.T. (Print Experience Technology)',
-    stamp: { pt: '11º na FETEPS', en: '11th at FETEPS' },
-    description: {
-      pt: 'Sistema embarcado que transforma garrafas PET em filamento para impressão 3D. Adaptamos a proposta à escola, com um ciclo de reaproveitamento dos resíduos da própria ETEC. Liderei a organização da apresentação.',
-      en: 'An embedded system that turns PET bottles into 3D printing filament. We adapted the idea to our school, with a cycle that reuses the waste of the ETEC itself. I led the organization of the presentation.',
-    },
-    tags: [
-      'C++',
-      { pt: 'Microcontroladores', en: 'Microcontrollers' },
-      { pt: 'Impressão 3D', en: '3D printing' },
-    ],
-    facts: [
-      team,
-      year,
-      [role, { pt: 'Organização da apresentação', en: 'Presentation organizer' }],
-      ['FETEPS 2025', { pt: '11º lugar geral', en: '11th overall' }],
-    ],
   },
 ]
