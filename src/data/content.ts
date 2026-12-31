@@ -118,10 +118,19 @@ export const projects: Project[] = [
     title: 'garden',
     repo: 'garden',
     description: {
-      pt: 'Biblioteca de worker pool genérica para Go, sem dependências externas. Tem novas tentativas com backoff, limite de taxa e dead letter para o que falhar de vez. O diagrama do início desta página mostra como ela funciona.',
-      en: 'A generic worker pool library for Go with no external dependencies. It has retries with backoff, rate limiting and dead letters for what fails for good. The diagram at the top of this page shows how it works.',
+      pt: 'Biblioteca Go para processamento de tarefas em background, genérica e sem dependências externas, que dispensa um message broker em cargas pequenas e médias. Oferece concorrência controlada, retry automático com backoff configurável, tratamento de dead letters, rate limiting (token bucket), graceful shutdown e uma fila com persistência plugável, ainda em desenvolvimento. O diagrama do início desta página mostra o fluxo.',
+      en: 'A generic Go library for background job processing with no external dependencies, which does without a message broker for small and medium workloads. It provides bounded concurrency, automatic retries with configurable backoff, dead-letter handling, rate limiting (token bucket), graceful shutdown and a queue with pluggable persistence, still in development. The diagram at the top of this page shows the flow.',
     },
-    tags: ['Go', 'Generics', { pt: 'Concorrência', en: 'Concurrency' }, 'sync.Cond'],
+    tags: [
+      'Go',
+      'Generics',
+      'Background jobs',
+      { pt: 'Concorrência', en: 'Concurrency' },
+      'Retry + backoff',
+      'Dead letter',
+      'Rate limiting',
+      'Graceful shutdown',
+    ],
   },
   {
     title: 'garden-send',

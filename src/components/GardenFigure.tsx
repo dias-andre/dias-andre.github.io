@@ -59,7 +59,7 @@ export function GardenFigure() {
     <figure className="sheet figure term">
       <figcaption className="window-bar">
         <span>~/garden</span>
-        <span>{t({ pt: 'worker pool em Go', en: 'worker pool in Go' })}</span>
+        <span>{t({ pt: 'jobs em background com Go', en: 'background jobs in Go' })}</span>
       </figcaption>
 
       <p className="prompt">go run .</p>
