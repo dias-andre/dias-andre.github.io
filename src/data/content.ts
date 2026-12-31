@@ -111,7 +111,7 @@ export const projects: Project[] = [
     repo: 'shield',
     stamp: 'Beta',
     description: {
-      pt: 'Cofre local e criptografado de credenciais SSH para Linux. Você acessa os seus servidores sem deixar chaves privadas em texto puro no disco.',
+      pt: 'Cofre local e criptografado de credenciais SSH para Linux. Você acessa os seus servidores sem deixar chaves privadas em plain text no disco.',
       en: 'A local, encrypted vault for SSH credentials on Linux. You reach your servers without leaving private keys in plain text on disk.',
     },
     details: [
