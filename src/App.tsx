@@ -1,11 +1,13 @@
 import { useRef, type ReactNode } from 'react'
 import { siGithub } from 'simple-icons'
 import { GardenFigure } from './components/GardenFigure'
+import { History } from './components/History'
 import { Arrow, Icon } from './components/Icon'
 import { ProjectCard } from './components/ProjectCard'
 import { about, links, projects, record } from './data/content'
 import { stack } from './data/stack'
 import { LangContext, useLang, type Lang } from './i18n'
+import { useReveal } from './useReveal'
 
 const sections = [
   { id: 'sobre', nav: { pt: 'Sobre', en: 'About' }, title: { pt: 'Sobre mim', en: 'About me' }, command: { pt: 'cat sobre.md', en: 'cat about.md' } },
@@ -91,6 +93,7 @@ export function App({ lang }: { lang: Lang }) {
 
 function Page() {
   const { t } = useLang()
+  useReveal()
 
   return (
     <>
@@ -154,6 +157,7 @@ function Page() {
               ))}
             </div>
           </div>
+          <History />
         </Section>
 
         <Section index={1}>

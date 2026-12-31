@@ -26,6 +26,50 @@ export const about: Text[] = [
   },
 ]
 
+/** Oldest first; each year appears once. */
+export const history: { year: string; title: Text; detail: Text }[] = [
+  {
+    year: '2021',
+    title: { pt: 'Primeiros passos', en: 'First steps' },
+    detail: {
+      pt: 'Comecei a estudar desenvolvimento com os Nanocourses da FIAP.',
+      en: 'I started studying software development with FIAP Nanocourses.',
+    },
+  },
+  {
+    year: '2023',
+    title: { pt: 'Entrada na ETEC', en: 'Joined ETEC' },
+    detail: {
+      pt: 'Curso técnico em Desenvolvimento de Sistemas na ETEC de Taboão da Serra, onde também fui monitor da área.',
+      en: 'Technical degree in Systems Development at ETEC de Taboão da Serra, where I was also a teaching assistant.',
+    },
+  },
+  {
+    year: '2025',
+    title: { pt: 'Premiações', en: 'Awards' },
+    detail: {
+      pt: 'Bronze na OBT e 3º lugar no App Challenge com o Ignis Zero, e 11º lugar geral na FETEPS com o P.E.T.',
+      en: 'Bronze at OBT and 3rd place at App Challenge with Ignis Zero, and 11th place overall at FETEPS with P.E.T.',
+    },
+  },
+  {
+    year: '2026',
+    title: { pt: 'Primeiro trabalho', en: 'First job' },
+    detail: {
+      pt: 'Jovem Aprendiz na Interfile, terceirizada que atende as operações do Itaú Unibanco.',
+      en: 'Apprentice at Interfile, a contractor serving Itaú Unibanco operations.',
+    },
+  },
+  {
+    year: '2027',
+    title: { pt: 'Engenharia da Computação', en: 'Computer Engineering' },
+    detail: {
+      pt: 'Ingresso na Universidade São Judas Tadeu.',
+      en: 'Enrolled at Universidade São Judas Tadeu.',
+    },
+  },
+]
+
 export const record: { title: Text; rows: { what: Text; where: Text; when: Text }[] }[] = [
   {
     title: { pt: 'Trabalho', en: 'Work' },

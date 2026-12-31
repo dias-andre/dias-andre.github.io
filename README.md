@@ -33,7 +33,7 @@ In the repository settings:
 
 | File | What it holds |
 | --- | --- |
-| `src/data/content.ts` | Links, biography, awards and projects |
+| `src/data/content.ts` | Links, biography, journey, awards and projects |
 | `src/data/stack.ts` | Technologies |
 | `src/data/repos.json` | GitHub user and the repositories to read |
 | `src/data/github.json` | Generated snapshot of the GitHub data |

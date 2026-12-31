@@ -208,6 +208,31 @@ a { color: inherit; }
 .when { color: var(--ink-soft); font: 400 0.75rem/1.9 var(--mono); }
 .where { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
 
+/* Journey */
+.history { max-width: 52rem; margin-top: 4rem; padding-bottom: 0.5rem; overflow: hidden; box-shadow: 0 30px 60px -30px #0f2a1e80; }
+.history > .prompt { padding: 1rem 1.25rem 1.25rem; }
+.typed { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
+.history ol { padding: 0 1.25rem; list-style: none; }
+.history li { --delay: calc(1s + var(--i) * 0.45s); position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 2.5rem; padding-bottom: 1.5rem; }
+.history time { color: var(--warm); font: 500 0.8125rem/1.75 var(--mono); }
+.history h3 { font: 400 1.25rem/1.15 var(--serif); }
+.history p { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.55; }
+/* The commit dot and the branch line that leads to the next one. */
+.history li::before { content: ''; position: absolute; z-index: 1; top: 0.35rem; left: 4rem; width: 0.6875rem; height: 0.6875rem; background: var(--paper); border: 2px solid var(--accent); border-radius: 50%; }
+.history li:last-child::before { background: var(--accent); }
+.history li:not(:last-child)::after { content: ''; position: absolute; top: 0.35rem; bottom: -0.35rem; left: calc(4.34375rem - 0.5px); width: 1px; background: var(--line); transform-origin: top; }
+
+/* Scroll reveal; useReveal sets the attribute. */
+[data-reveal='wait'] { opacity: 0; translate: 0 1.5rem; }
+[data-reveal='in'] { transition: opacity 0.7s ease-out, translate 0.7s ease-out; }
+.history[data-reveal='wait'] :is(li, .typed) { visibility: hidden; }
+.history[data-reveal='in'] .typed { animation: type 0.8s steps(var(--chars)) 0.2s both; }
+.history[data-reveal='in'] li { animation: commit 0.4s ease-out var(--delay) both; }
+.history[data-reveal='in'] li::after { animation: branch 0.45s linear var(--delay) both; }
+@keyframes type { from { max-width: 0; } to { max-width: calc(var(--chars) * 1ch); } }
+@keyframes commit { from { opacity: 0; translate: -0.5rem 0; } }
+@keyframes branch { from { transform: scaleY(0); } }
+
 .stack-row { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; gap: 0.5rem 1rem; padding: 1rem 1.25rem; }
 .stack-row + .stack-row { border-top: 1px solid var(--line); }
 .stack-row ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
@@ -275,6 +300,10 @@ a { color: inherit; }
   .section { padding-top: 3.5rem; }
   .section-head h2 { font-size: 2.5rem; }
   .stack-row { grid-template-columns: 1fr; }
+  .history { margin-top: 3rem; }
+  .history li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 2rem; }
+  .history li::before { left: 3.1rem; }
+  .history li:not(:last-child)::after { left: calc(3.44375rem - 0.5px); }
   .project-main { padding: 1.5rem 1.25rem; }
   .project h3 { font-size: 1.875rem; }
   .contacts a { grid-template-columns: auto 1fr auto; }
@@ -284,4 +313,12 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .worker i, .brand span, body::before { animation: none; }
+  [data-reveal] { opacity: 1; translate: none; transition: none; }
+  .history[data-reveal] :is(li, .typed) { visibility: visible; }
+  .history[data-reveal] :is(li, li::after, .typed) { animation: none; }
+}
+
+@media print {
+  [data-reveal] { opacity: 1; translate: none; }
+  .history[data-reveal] :is(li, .typed) { visibility: visible; }
 }
