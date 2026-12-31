@@ -88,6 +88,22 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </dl>
       </div>
+      {project.details && (
+        <details className="more">
+          <summary>
+            <span className="closed">{t({ pt: 'Ler mais', en: 'Read more' })}</span>
+            <span className="opened">{t({ pt: 'Ler menos', en: 'Read less' })}</span>
+          </summary>
+          <dl>
+            {project.details.map((topic) => (
+              <div key={t(topic.title)}>
+                <dt>{t(topic.title)}</dt>
+                <dd>{t(topic.text)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
     </article>
   )
 }

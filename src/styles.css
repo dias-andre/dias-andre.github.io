@@ -248,6 +248,20 @@ a { color: inherit; }
 .project-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem; color: var(--accent); font: 400 0.875rem/1.6 var(--mono); text-decoration: none; }
 .project-link:hover { text-decoration: underline; text-underline-offset: 0.35em; }
 
+/* Expandable topics */
+.more { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.more summary { padding: 0.75rem 2rem; color: var(--accent); font: 400 0.875rem/1.6 var(--mono); list-style: none; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: '+ '; color: var(--warm); }
+.more[open] summary::before { content: '- '; }
+.more summary:hover { background: var(--shade); }
+.more[open] .closed, .more:not([open]) .opened { display: none; }
+.more dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem 2rem; padding: 1.25rem 2rem 2rem; border-top: 1px dashed var(--line); }
+.more dt { color: var(--accent); font: 500 0.8125rem/1.5 var(--mono); }
+.more dd { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.55; }
+.more[open] dl { animation: unfold 0.35s ease-out; }
+@keyframes unfold { from { opacity: 0; translate: 0 -0.5rem; } }
+
 .spec { padding: 1.5rem 1.25rem; font: 400 0.8125rem/1.6 var(--mono); }
 .spec h4 { margin-bottom: 0.75rem; font-size: inherit; font-weight: 400; }
 .languages { margin-bottom: 0.6rem; }
@@ -305,6 +319,7 @@ a { color: inherit; }
   .milestone { padding: 1.25rem; }
   .milestone::before { display: none; }
   .project-main { padding: 1.5rem 1.25rem; }
+  .more summary, .more dl { padding-inline: 1.25rem; }
   .project h3 { font-size: 1.875rem; }
   .contacts a { grid-template-columns: auto 1fr auto; }
   .contacts span { grid-row: 2; grid-column: 2; }
@@ -312,7 +327,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .worker i, .brand span, body::before { animation: none; }
+  .worker i, .brand span, body::before, .more[open] dl { animation: none; }
   [data-reveal] { opacity: 1; translate: none; transition: none; }
   .journey > li[data-reveal]::before { scale: none; transition: none; }
 }

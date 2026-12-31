@@ -97,6 +97,8 @@ export const history: Milestone[] = [
 export type Project = {
   title: Text
   description: Text
+  /** Topics shown when the card is expanded. */
+  details?: { title: Text; text: Text }[]
   tags: Text[]
   stamp?: Text
   /** Repository name in repos.json; the card shows its GitHub data. */
@@ -109,18 +111,106 @@ export const projects: Project[] = [
     repo: 'shield',
     stamp: 'Beta',
     description: {
-      pt: 'Ferramenta de linha de comando para Linux que guarda servidores SSH e chaves privadas em um cofre criptografado. Ele abre com um PIN e, por padrão, com uma chave do chaveiro do sistema. Nenhuma chave precisa ficar em texto puro no disco.',
-      en: 'A Linux command-line tool that keeps SSH servers and private keys in an encrypted vault. It opens with a PIN and, by default, a key from the system keyring. No key needs to sit on disk in plain text.',
+      pt: 'Cofre local e criptografado de credenciais SSH para Linux. Você acessa os seus servidores sem deixar chaves privadas em texto puro no disco.',
+      en: 'A local, encrypted vault for SSH credentials on Linux. You reach your servers without leaving private keys in plain text on disk.',
     },
+    details: [
+      {
+        title: { pt: 'Arquitetura', en: 'Architecture' },
+        text: {
+          pt: 'A CLI conversa por gRPC, em um Unix socket, com um daemon, o único que abre o cofre. Tudo roda no espaço do usuário, sem root.',
+          en: 'The CLI talks over gRPC, on a Unix socket, to a daemon, the only process that opens the vault. Everything runs in user space, without root.',
+        },
+      },
+      {
+        title: { pt: 'Chave isolada', en: 'Isolated key' },
+        text: {
+          pt: 'O shield ssh nunca recebe a chave privada. O daemon cria um ssh-agent efêmero, somente leitura, restrito ao processo que o chamou.',
+          en: 'shield ssh never receives the private key. The daemon creates a short-lived, read-only ssh-agent, restricted to the calling process.',
+        },
+      },
+      {
+        title: { pt: 'Criptografia', en: 'Encryption' },
+        text: {
+          pt: 'Suíte híbrida pós-quântica (ML-KEM-1024 + AES-256-GCM) por padrão, com derivação de chave por Argon2id e HKDF.',
+          en: 'A hybrid post-quantum suite (ML-KEM-1024 + AES-256-GCM) by default, with key derivation through Argon2id and HKDF.',
+        },
+      },
+      {
+        title: { pt: 'Desbloqueio', en: 'Unlocking' },
+        text: {
+          pt: 'Por padrão, exige dois fatores: o PIN e uma parte da chave guardada no chaveiro do sistema. O cofre se tranca após 15 minutos.',
+          en: 'Two factors by default: the PIN and a key share held in the system keyring. The vault locks itself after 15 minutes.',
+        },
+      },
+      {
+        title: { pt: 'Engenharia', en: 'Engineering' },
+        text: {
+          pt: 'Arquitetura hexagonal, escrita atômica, migração de schema, backup antes de substituir o cofre e releases assinadas.',
+          en: 'Hexagonal architecture, atomic writes, schema migration, a backup before the vault is replaced and signed releases.',
+        },
+      },
+      {
+        title: { pt: 'Limites', en: 'Limits' },
+        text: {
+          pt: 'Protege principalmente os dados em repouso. Com o cofre aberto, um processo malicioso do mesmo usuário pode pedir credenciais; o root está fora do escopo.',
+          en: 'It mainly protects data at rest. While the vault is open, a malicious process of the same user can ask for credentials; root is out of scope.',
+        },
+      },
+    ],
     tags: ['Go', 'AES-256-GCM', 'ML-KEM-1024', 'Argon2id', 'systemd'],
   },
   {
     title: 'garden',
     repo: 'garden',
     description: {
-      pt: 'Biblioteca Go para processamento de tarefas em background, sem dependências externas, que dispensa um message broker em cargas pequenas e médias. Oferece concorrência controlada, retry automático com backoff configurável, tratamento de dead letters, rate limiting (token bucket), graceful shutdown e uma fila com persistência plugável, ainda em desenvolvimento. O diagrama do início desta página mostra o fluxo.',
-      en: 'A Go library for background job processing with no external dependencies, which does without a message broker for small and medium workloads. It provides bounded concurrency, automatic retries with configurable backoff, dead-letter handling, rate limiting (token bucket), graceful shutdown and a queue with pluggable persistence, still in development. The diagram at the top of this page shows the flow.',
+      pt: 'Biblioteca Go pronta para usar em processamento de tarefas em background. Você passa uma função, escolhe quantos workers quer e começa a enfileirar. Sem dependências externas.',
+      en: 'A ready-to-use Go library for background job processing. Hand it a function, choose how many workers you want and start queuing. No external dependencies.',
     },
+    details: [
+      {
+        title: { pt: 'Para plugar e usar', en: 'Plug and play' },
+        text: {
+          pt: 'NewQueue, Serve e Push bastam. A lib cuida das goroutines, da fila e do encerramento, sem exigir um message broker.',
+          en: 'NewQueue, Serve and Push are enough. The library handles the goroutines, the queue and the shutdown, with no message broker required.',
+        },
+      },
+      {
+        title: { pt: 'Falhas', en: 'Failures' },
+        text: {
+          pt: 'Retry automático com backoff configurável. O que falhar de vez vai para um handler de dead letter.',
+          en: 'Automatic retries with configurable backoff. What fails for good goes to a dead-letter handler.',
+        },
+      },
+      {
+        title: { pt: 'Controle de carga', en: 'Load control' },
+        text: {
+          pt: 'Número fixo de workers e rate limiting global (token bucket). O Push não bloqueia: um buffer sem limite absorve os picos.',
+          en: 'A fixed number of workers and global rate limiting (token bucket). Push does not block: an unbounded buffer absorbs bursts.',
+        },
+      },
+      {
+        title: 'Graceful shutdown',
+        text: {
+          pt: 'É possível processar tudo o que está na fila antes de parar, com um prazo máximo, ou encerrar de imediato.',
+          en: 'Process everything in the queue before stopping, within a deadline, or close right away.',
+        },
+      },
+      {
+        title: { pt: 'Persistência', en: 'Persistence' },
+        text: {
+          pt: 'A PersistentQueue registra o estado de cada item no armazenamento que você escolher, por meio de hooks. Ainda em desenvolvimento.',
+          en: 'PersistentQueue records the state of each item in the storage you choose, through hooks. Still in development.',
+        },
+      },
+      {
+        title: { pt: 'Quando usar', en: 'When to use it' },
+        text: {
+          pt: 'CLIs, scripts e serviços pequenos ou médios. Não substitui um broker em sistemas distribuídos de grande escala.',
+          en: 'CLIs, scripts and small or medium services. It does not replace a broker in large distributed systems.',
+        },
+      },
+    ],
     tags: [
       'Go',
       'Generics',
