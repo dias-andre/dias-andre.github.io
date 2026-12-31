@@ -20,13 +20,13 @@ export const meta: Record<Lang, { locale: string; title: string; description: st
     locale: 'pt-BR',
     title: 'André Dias | Desenvolvedor de software',
     description:
-      'Portfólio de André Dias, desenvolvedor de software e estudante de Engenharia da Computação em São Paulo.',
+      'André Dias, desenvolvedor de software (Java, Spring Boot e Go) e estudante de Engenharia da Computação em São Paulo. Em busca de estágio.',
     summary: 'Desenvolvedor de software.',
   },
   en: {
     locale: 'en',
     title: 'André Dias | Software developer',
-    description: 'Portfolio of André Dias, software developer and Computer Engineering student in São Paulo, Brazil.',
+    description: 'André Dias, software developer (Java, Spring Boot and Go) and Computer Engineering student in São Paulo, Brazil. Looking for an internship.',
     summary: 'Software developer.',
   },
 }
