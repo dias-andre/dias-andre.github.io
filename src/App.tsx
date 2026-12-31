@@ -4,7 +4,7 @@ import { GardenFigure } from './components/GardenFigure'
 import { History } from './components/History'
 import { Arrow, Icon } from './components/Icon'
 import { ProjectCard } from './components/ProjectCard'
-import { about, links, projects, record } from './data/content'
+import { about, links, projects } from './data/content'
 import { stack } from './data/stack'
 import { LangContext, useLang, type Lang } from './i18n'
 import { useReveal } from './useReveal'
@@ -134,28 +134,10 @@ function Page() {
         </div>
 
         <Section index={0}>
-          <div className="about">
-            <div className="prose">
-              {about.map((paragraph) => (
-                <p key={t(paragraph)}>{t(paragraph)}</p>
-              ))}
-            </div>
-            <div className="sheet record">
-              {record.map(({ title, rows }) => (
-                <section key={t(title)}>
-                  <h3 className="label">{t(title)}</h3>
-                  <ul>
-                    {rows.map(({ what, where, when }) => (
-                      <li key={t(what)}>
-                        <strong>{t(what)}</strong>
-                        <span className="when">{t(when)}</span>
-                        <span className="where">{t(where)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
+          <div className="about prose">
+            {about.map((paragraph) => (
+              <p key={t(paragraph)}>{t(paragraph)}</p>
+            ))}
           </div>
           <History />
         </Section>

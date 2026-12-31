@@ -70,48 +70,6 @@ export const history: { year: string; title: Text; detail: Text }[] = [
   },
 ]
 
-export const record: { title: Text; rows: { what: Text; where: Text; when: Text }[] }[] = [
-  {
-    title: { pt: 'Trabalho', en: 'Work' },
-    rows: [
-      {
-        what: { pt: 'Jovem Aprendiz Operacional', en: 'Operations Apprentice' },
-        where: {
-          pt: 'Interfile, nas operações do Itaú Unibanco: back office e análise de contratos de crédito consignado',
-          en: 'Interfile, in Itaú Unibanco operations: back office and review of payroll loan contracts',
-        },
-        when: { pt: 'desde out 2026', en: 'since Oct 2026' },
-      },
-    ],
-  },
-  {
-    title: { pt: 'Formação', en: 'Education' },
-    rows: [
-      {
-        what: { pt: 'Engenharia da Computação', en: 'Computer Engineering' },
-        where: 'Universidade São Judas Tadeu',
-        when: { pt: 'cursando', en: 'in progress' },
-      },
-      {
-        what: { pt: 'Técnico em Desenvolvimento de Sistemas', en: 'Technical degree in Systems Development' },
-        where: {
-          pt: 'ETEC de Taboão da Serra, onde também fui monitor da área',
-          en: 'ETEC de Taboão da Serra, where I was also a teaching assistant',
-        },
-        when: { pt: '2023 a 2025', en: '2023 to 2025' },
-      },
-    ],
-  },
-  {
-    title: { pt: 'Prêmios', en: 'Awards' },
-    rows: [
-      { what: { pt: 'Bronze na OBT', en: 'Bronze at OBT' }, where: 'Ignis Zero', when: '2025' },
-      { what: { pt: '3º lugar no App Challenge', en: '3rd place at App Challenge' }, where: 'Ignis Zero', when: '2025' },
-      { what: { pt: '11º lugar geral na FETEPS', en: '11th place overall at FETEPS' }, where: 'P.E.T.', when: '2025' },
-    ],
-  },
-]
-
 export type Project = {
   title: Text
   description: Text
