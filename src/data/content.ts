@@ -118,8 +118,8 @@ export const projects: Project[] = [
     title: 'garden',
     repo: 'garden',
     description: {
-      pt: 'Biblioteca Go para processamento de tarefas em background, genérica e sem dependências externas, que dispensa um message broker em cargas pequenas e médias. Oferece concorrência controlada, retry automático com backoff configurável, tratamento de dead letters, rate limiting (token bucket), graceful shutdown e uma fila com persistência plugável, ainda em desenvolvimento. O diagrama do início desta página mostra o fluxo.',
-      en: 'A generic Go library for background job processing with no external dependencies, which does without a message broker for small and medium workloads. It provides bounded concurrency, automatic retries with configurable backoff, dead-letter handling, rate limiting (token bucket), graceful shutdown and a queue with pluggable persistence, still in development. The diagram at the top of this page shows the flow.',
+      pt: 'Biblioteca Go para processamento de tarefas em background, sem dependências externas, que dispensa um message broker em cargas pequenas e médias. Oferece concorrência controlada, retry automático com backoff configurável, tratamento de dead letters, rate limiting (token bucket), graceful shutdown e uma fila com persistência plugável, ainda em desenvolvimento. O diagrama do início desta página mostra o fluxo.',
+      en: 'A Go library for background job processing with no external dependencies, which does without a message broker for small and medium workloads. It provides bounded concurrency, automatic retries with configurable backoff, dead-letter handling, rate limiting (token bucket), graceful shutdown and a queue with pluggable persistence, still in development. The diagram at the top of this page shows the flow.',
     },
     tags: [
       'Go',
