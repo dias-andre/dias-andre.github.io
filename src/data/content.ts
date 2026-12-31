@@ -227,18 +227,106 @@ export const projects: Project[] = [
     repo: 'garden-send',
     stamp: { pt: 'Prova de conceito', en: 'Proof of concept' },
     description: {
-      pt: 'Coloca o garden à prova com uma campanha de e-mails. O estado de cada entrega fica no PostgreSQL, então um envio interrompido continua de onde parou. O Grafana mostra fila, tentativas e erros. Nenhum e-mail real é enviado.',
-      en: 'Puts garden to the test with an e-mail campaign. The state of each delivery is kept in PostgreSQL, so an interrupted send resumes where it stopped. Grafana shows the queue, attempts and errors. No real e-mail is sent.',
+      pt: 'Prova de conceito que coloca o garden à prova com uma campanha de e-mails. Um envio interrompido continua de onde parou. Nenhum e-mail real é enviado.',
+      en: 'A proof of concept that puts garden to the test with an e-mail campaign. An interrupted send resumes where it stopped. No real e-mail is sent.',
     },
+    details: [
+      {
+        title: { pt: 'Por que existe', en: 'Why it exists' },
+        text: {
+          pt: 'Para usar o garden como um usuário de fora. O teste revelou quatro bugs na biblioteca, corrigidos na versão 0.1.1.',
+          en: 'To use garden as an outside user would. The exercise uncovered four bugs in the library, fixed in version 0.1.1.',
+        },
+      },
+      {
+        title: { pt: 'Estado durável', en: 'Durable state' },
+        text: {
+          pt: 'Cada entrega e cada tentativa ficam no PostgreSQL. Se o processo morrer, o que não foi concluído continua pendente.',
+          en: 'Every delivery and attempt is kept in PostgreSQL. If the process dies, unfinished work stays pending.',
+        },
+      },
+      {
+        title: { pt: 'Concorrência', en: 'Concurrency' },
+        text: {
+          pt: 'Um lock por linha, com SELECT FOR UPDATE SKIP LOCKED, impede que dois processos enviem a mesma entrega ao mesmo tempo.',
+          en: 'A row lock, with SELECT FOR UPDATE SKIP LOCKED, keeps two processes from sending the same delivery at once.',
+        },
+      },
+      {
+        title: { pt: 'Observabilidade', en: 'Observability' },
+        text: {
+          pt: 'Métricas no Prometheus e dashboards no Grafana mostram envios, fila, tentativas, erros e uso de memória e CPU.',
+          en: 'Prometheus metrics and Grafana dashboards show sends, queue size, retries, errors and memory and CPU usage.',
+        },
+      },
+      {
+        title: { pt: 'Teste de carga', en: 'Load testing' },
+        text: {
+          pt: 'Um endpoint HTTP cria campanhas fictícias, com uma taxa de falhas proposital para exercitar os retries.',
+          en: 'An HTTP endpoint creates made-up campaigns, with a deliberate failure rate to exercise the retries.',
+        },
+      },
+      {
+        title: { pt: 'Limites', en: 'Limits' },
+        text: {
+          pt: 'A entrega é at-least-once: uma queda entre o envio e o commit repete a mensagem. O ambiente é só para uso local.',
+          en: 'Delivery is at least once: a crash between sending and committing repeats the message. The setup is for local use only.',
+        },
+      },
+    ],
     tags: ['Go', 'PostgreSQL', 'Prometheus', 'Grafana', 'Docker Compose'],
   },
   {
     title: 'Beedle Deals',
     repo: 'beedle-deals',
     description: {
-      pt: 'Bot que recebe uma oferta por API REST e publica a mensagem pronta em canais do Discord. O título e a descrição são gerados por IA uma única vez por produto, e ofertas repetidas não são publicadas de novo.',
-      en: 'A bot that receives a deal through a REST API and posts a ready message to Discord channels. AI writes the title and description only once per product, and repeated deals are not posted again.',
+      pt: 'Bot que transforma uma oferta, recebida por API REST, em uma mensagem pronta nos canais do Discord. A IA escreve o texto e ofertas repetidas são barradas.',
+      en: 'A bot that turns a deal, received through a REST API, into a ready message in Discord channels. AI writes the copy and repeated deals are blocked.',
     },
+    details: [
+      {
+        title: { pt: 'Fluxo', en: 'Flow' },
+        text: {
+          pt: 'Uma requisição envia o produto, o preço e o link de afiliado. O bot publica um embed com título, descrição e imagem.',
+          en: 'One request sends the product, the price and the affiliate link. The bot posts an embed with a title, description and image.',
+        },
+      },
+      {
+        title: { pt: 'IA generativa', en: 'Generative AI' },
+        text: {
+          pt: 'A Claude API padroniza o nome do produto, para reconhecê-lo em anúncios diferentes, e escreve o texto uma única vez por produto.',
+          en: 'The Claude API normalizes the product name, to recognize it across listings, and writes the copy only once per product.',
+        },
+      },
+      {
+        title: { pt: 'Sem repetição', en: 'No repeats' },
+        text: {
+          pt: 'A mesma oferta, na mesma loja e pelo mesmo preço, é recusada com o status 409.',
+          en: 'The same deal, from the same store at the same price, is refused with a 409 status.',
+        },
+      },
+      {
+        title: { pt: 'Arquitetura', en: 'Architecture' },
+        text: {
+          pt: 'Hexagonal (Ports and Adapters): o domínio não conhece o Discord, o banco de dados nem o provedor de IA.',
+          en: 'Hexagonal (ports and adapters): the domain knows nothing about Discord, the database or the AI provider.',
+        },
+      },
+      {
+        title: { pt: 'Base técnica', en: 'Under the hood' },
+        text: {
+          pt: 'Java 17, Spring Boot, PostgreSQL com migrações Flyway, endpoint protegido por API key e documentação OpenAPI.',
+          en: 'Java 17, Spring Boot, PostgreSQL with Flyway migrations, an endpoint protected by an API key and OpenAPI docs.',
+        },
+      },
+      {
+        title: { pt: 'Execução', en: 'Running it' },
+        text: {
+          pt: 'Sobe com Docker Compose. Os canais que recebem as ofertas são cadastrados por slash command no Discord.',
+          en: 'Starts with Docker Compose. Channels that receive deals are registered through a Discord slash command.',
+        },
+      },
+    ],
     tags: ['Java', 'Spring Boot', { pt: 'API REST', en: 'REST API' }, 'Discord', 'Docker'],
   },
   {
@@ -246,9 +334,53 @@ export const projects: Project[] = [
     repo: 'my-own-kernel',
     stamp: { pt: 'Arquivado', en: 'Archived' },
     description: {
-      pt: 'Kernel x86_64 escrito para entender como um computador inicia e como o sistema conversa com o hardware. Inicia por UEFI e tem paginação, interrupções, gerência de memória, escalonador e chamadas de sistema. Começou em C e migrou para Zig. Precisei abandonar o projeto porque outros projetos e a vida acadêmica passaram a exigir o meu tempo.',
-      en: 'An x86_64 kernel written to understand how a computer boots and how the system talks to the hardware. It boots through UEFI and has paging, interrupts, memory management, a scheduler and system calls. It started in C and moved to Zig. I had to leave the project because other projects and academic life were demanding my time.',
+      pt: 'Kernel x86_64 escrito do zero para entender como um computador inicia e como o sistema conversa com o hardware. Arquivado quando outros projetos e a faculdade passaram a exigir o meu tempo.',
+      en: 'An x86_64 kernel written from scratch to understand how a computer boots and how the system talks to the hardware. Archived when other projects and college started to demand my time.',
     },
+    details: [
+      {
+        title: 'Boot',
+        text: {
+          pt: 'Um bootloader UEFI próprio prepara a paginação, carrega o kernel em formato ELF e entrega o controle a ele.',
+          en: 'A custom UEFI bootloader sets up paging, loads the ELF kernel and hands control to it.',
+        },
+      },
+      {
+        title: { pt: 'Memória', en: 'Memory' },
+        text: {
+          pt: 'Gerenciadores de memória física e virtual, paginação e heap do kernel.',
+          en: 'Physical and virtual memory managers, paging and a kernel heap.',
+        },
+      },
+      {
+        title: 'Hardware',
+        text: {
+          pt: 'Interrupções, leitura das tabelas ACPI, timers por núcleo e suporte a múltiplos núcleos (SMP).',
+          en: 'Interrupts, ACPI table parsing, per-core timers and multi-core (SMP) support.',
+        },
+      },
+      {
+        title: { pt: 'Execução', en: 'Execution' },
+        text: {
+          pt: 'Base de threads, troca de contexto, escalonador por núcleo e chamadas de sistema.',
+          en: 'Groundwork for threads, context switching, a per-core scheduler and system calls.',
+        },
+      },
+      {
+        title: { pt: 'De C para Zig', en: 'From C to Zig' },
+        text: {
+          pt: 'O projeto começou em C e foi migrado para Zig, com trechos em Assembly.',
+          en: 'The project started in C and moved to Zig, with some Assembly.',
+        },
+      },
+      {
+        title: { pt: 'Como testar', en: 'Trying it' },
+        text: {
+          pt: 'Roda no QEMU com firmware OVMF, com logs pela porta serial. Não exige hardware dedicado.',
+          en: 'Runs on QEMU with OVMF firmware, logging over the serial port. No dedicated hardware needed.',
+        },
+      },
+    ],
     tags: ['Zig', 'Assembly', 'x86_64', 'UEFI', 'QEMU'],
   },
 ]
