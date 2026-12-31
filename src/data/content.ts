@@ -26,8 +26,15 @@ export const about: Text[] = [
   },
 ]
 
+type Milestone = {
+  year: string
+  title: Text
+  detail?: Text
+  awards?: { prizes: Text[]; project: string; summary: Text }[]
+}
+
 /** Oldest first; each year appears once. */
-export const history: { year: string; title: Text; detail: Text }[] = [
+export const history: Milestone[] = [
   {
     year: '2021',
     title: { pt: 'Primeiros passos', en: 'First steps' },
@@ -47,10 +54,27 @@ export const history: { year: string; title: Text; detail: Text }[] = [
   {
     year: '2025',
     title: { pt: 'Premiações', en: 'Awards' },
-    detail: {
-      pt: 'Bronze na OBT e 3º lugar no App Challenge com o Ignis Zero, e 11º lugar geral na FETEPS com o P.E.T.',
-      en: 'Bronze at OBT and 3rd place at App Challenge with Ignis Zero, and 11th place overall at FETEPS with P.E.T.',
-    },
+    awards: [
+      {
+        prizes: [
+          { pt: 'Bronze na OBT', en: 'Bronze at OBT' },
+          { pt: '3º lugar técnico no App Challenge', en: '3rd technical place at App Challenge' },
+        ],
+        project: 'Ignis Zero',
+        summary: {
+          pt: 'Sistema IoT de prevenção a incêndios com alertas em tempo real, unindo ESP32, back-end em PHP e app em React Native.',
+          en: 'An IoT fire prevention system with real-time alerts, combining an ESP32, a PHP back end and a React Native app.',
+        },
+      },
+      {
+        prizes: [{ pt: '11º lugar geral na FETEPS', en: '11th place overall at FETEPS' }],
+        project: 'P.E.T.',
+        summary: {
+          pt: 'Sistema embarcado para reciclar garrafas PET na escola, com eletrônica e C\u2060+\u2060+ em microcontroladores.',
+          en: 'An embedded system for recycling PET bottles at school, with electronics and C\u2060+\u2060+ on microcontrollers.',
+        },
+      },
+    ],
   },
   {
     year: '2026',

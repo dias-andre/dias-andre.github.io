@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const targets = '.section-head, .about, .history, .stack, .project, .contacts'
+const targets = '.section-head, .about, .journey > li, .stack, .project, .contacts'
 
 /**
  * Fades blocks in as they are scrolled to. Only blocks still below the screen are

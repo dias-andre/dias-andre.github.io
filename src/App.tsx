@@ -1,8 +1,8 @@
 import { useRef, type ReactNode } from 'react'
 import { siGithub } from 'simple-icons'
 import { GardenFigure } from './components/GardenFigure'
-import { History } from './components/History'
 import { Arrow, Icon } from './components/Icon'
+import { Journey } from './components/Journey'
 import { ProjectCard } from './components/ProjectCard'
 import { about, links, projects } from './data/content'
 import { stack } from './data/stack'
@@ -139,7 +139,7 @@ function Page() {
               <p key={t(paragraph)}>{t(paragraph)}</p>
             ))}
           </div>
-          <History />
+          <Journey />
         </Section>
 
         <Section index={1}>

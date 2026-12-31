@@ -201,30 +201,34 @@ a { color: inherit; }
 .prose { display: grid; max-width: 52rem; gap: 1.25rem; color: var(--ink-soft); }
 .prose p:first-child { color: var(--ink); font: 400 1.5rem/1.35 var(--serif); letter-spacing: -0.01em; }
 
-/* Journey */
-.history { max-width: 52rem; margin-top: 4rem; padding-bottom: 0.5rem; overflow: hidden; box-shadow: 0 30px 60px -30px #0f2a1e80; }
-.history > .prompt { padding: 1rem 1.25rem 1.25rem; }
-.typed { display: inline-block; overflow: hidden; vertical-align: bottom; white-space: nowrap; }
-.history ol { padding: 0 1.25rem; list-style: none; }
-.history li { --delay: calc(1s + var(--i) * 0.45s); position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 2.5rem; padding-bottom: 1.5rem; }
-.history time { color: var(--warm); font: 500 0.8125rem/1.75 var(--mono); }
-.history h3 { font: 400 1.25rem/1.15 var(--serif); }
-.history p { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.55; }
-/* The commit dot and the branch line that leads to the next one. */
-.history li::before { content: ''; position: absolute; z-index: 1; top: 0.35rem; left: 4rem; width: 0.6875rem; height: 0.6875rem; background: var(--paper); border: 2px solid var(--accent); border-radius: 50%; }
-.history li:last-child::before { background: var(--accent); }
-.history li:not(:last-child)::after { content: ''; position: absolute; top: 0.35rem; bottom: -0.35rem; left: calc(4.34375rem - 0.5px); width: 1px; background: var(--line); transform-origin: top; }
+/* Journey: the line runs down the middle, with each year facing its block. */
+.journey { margin-top: 4.5rem; padding: 0; list-style: none; }
+.journey > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'block year'; align-items: start; gap: 6rem; padding-bottom: 2.5rem; }
+.journey > li:nth-child(even) { grid-template-areas: 'year block'; }
+.journey > li:last-child { padding-bottom: 0; }
+.journey time { grid-area: year; color: var(--accent); font: italic 400 3.5rem/1 var(--serif); letter-spacing: -0.03em; }
+.journey > li:nth-child(even) time { text-align: right; }
+.milestone { grid-area: block; padding: 1.25rem 1.5rem; border-top: 3px solid var(--accent); }
+.milestone h3 { font: 400 1.5rem/1.2 var(--serif); }
+.milestone p { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.55; }
+.award { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.award ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.award li { padding: 0.1rem 0.5rem; color: var(--warm); border: 1px solid currentColor; font: 400 0.75rem/1.6 var(--mono); }
+.award h4 { margin-top: 0.6rem; font: 500 0.875rem/1.5 var(--mono); }
+.award h4 + p { margin-top: 0.15rem; }
+/* The line, the node on it and the arm that reaches the block. */
+.journey > li::before { content: ''; position: absolute; top: 1.75rem; bottom: -1.75rem; left: calc(50% - 1px); width: 2px; background: var(--accent); transform-origin: top; }
+.journey > li:last-child::before { display: none; }
+.journey > li::after { content: ''; position: absolute; top: 1.3125rem; left: calc(50% - 0.4375rem); width: 0.875rem; height: 0.875rem; background: var(--paper); border: 2px solid var(--accent); rotate: 45deg; }
+.journey > li:last-child::after { background: var(--accent); }
+.milestone::before { content: ''; position: absolute; top: 1.5rem; left: 100%; width: calc(3rem - 0.4375rem); height: 2px; background: var(--accent); }
+.journey > li:nth-child(even) .milestone::before { right: 100%; left: auto; }
 
 /* Scroll reveal; useReveal sets the attribute. */
 [data-reveal='wait'] { opacity: 0; translate: 0 1.5rem; }
 [data-reveal='in'] { transition: opacity 0.7s ease-out, translate 0.7s ease-out; }
-.history[data-reveal='wait'] :is(li, .typed) { visibility: hidden; }
-.history[data-reveal='in'] .typed { animation: type 0.8s steps(var(--chars)) 0.2s both; }
-.history[data-reveal='in'] li { animation: commit 0.4s ease-out var(--delay) both; }
-.history[data-reveal='in'] li::after { animation: branch 0.45s linear var(--delay) both; }
-@keyframes type { from { max-width: 0; } to { max-width: calc(var(--chars) * 1ch); } }
-@keyframes commit { from { opacity: 0; translate: -0.5rem 0; } }
-@keyframes branch { from { transform: scaleY(0); } }
+.journey > li[data-reveal]::before { transition: scale 0.8s ease-in-out 0.3s; }
+.journey > li[data-reveal='wait']::before { scale: 1 0; }
 
 .stack-row { display: grid; grid-template-columns: 10rem 1fr; align-items: baseline; gap: 0.5rem 1rem; padding: 1rem 1.25rem; }
 .stack-row + .stack-row { border-top: 1px solid var(--line); }
@@ -292,10 +296,14 @@ a { color: inherit; }
   .section { padding-top: 3.5rem; }
   .section-head h2 { font-size: 2.5rem; }
   .stack-row { grid-template-columns: 1fr; }
-  .history { margin-top: 3rem; }
-  .history li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 2rem; }
-  .history li::before { left: 3.1rem; }
-  .history li:not(:last-child)::after { left: calc(3.44375rem - 0.5px); }
+  .journey { margin-top: 3rem; }
+  /* One column, with the line on the left and each year above its block. */
+  .journey > li, .journey > li:nth-child(even) { grid-template-areas: 'year' 'block'; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding-left: 2rem; }
+  .journey time, .journey > li:nth-child(even) time { font-size: 2.25rem; text-align: left; }
+  .journey > li::before { left: 0.4375rem; top: 1.125rem; bottom: -1.125rem; }
+  .journey > li::after { left: 0.0625rem; top: 0.6875rem; }
+  .milestone { padding: 1.25rem; }
+  .milestone::before { display: none; }
   .project-main { padding: 1.5rem 1.25rem; }
   .project h3 { font-size: 1.875rem; }
   .contacts a { grid-template-columns: auto 1fr auto; }
@@ -306,11 +314,10 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .worker i, .brand span, body::before { animation: none; }
   [data-reveal] { opacity: 1; translate: none; transition: none; }
-  .history[data-reveal] :is(li, .typed) { visibility: visible; }
-  .history[data-reveal] :is(li, li::after, .typed) { animation: none; }
+  .journey > li[data-reveal]::before { scale: none; transition: none; }
 }
 
 @media print {
   [data-reveal] { opacity: 1; translate: none; }
-  .history[data-reveal] :is(li, .typed) { visibility: visible; }
+  .journey > li[data-reveal]::before { scale: none; }
 }
