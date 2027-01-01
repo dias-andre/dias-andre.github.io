@@ -330,57 +330,56 @@ export const projects: Project[] = [
     tags: ['Java', 'Spring Boot', { pt: 'API REST', en: 'REST API' }, 'Discord', 'Docker'],
   },
   {
-    title: 'My Own Kernel',
-    repo: 'my-own-kernel',
-    stamp: { pt: 'Arquivado', en: 'Archived' },
+    title: 'AArch64 Demo',
+    repo: 'aarch64-demo',
     description: {
-      pt: 'Kernel x86_64 escrito do zero para entender como um computador inicia e como o sistema conversa com o hardware. Arquivado quando outros projetos e a faculdade passaram a exigir o meu tempo.',
-      en: 'An x86_64 kernel written from scratch to understand how a computer boots and how the system talks to the hardware. Archived when other projects and college started to demand my time.',
+      pt: 'Bootloader próprio e o começo de um kernel para ARM64, escritos em Zig. Inspirado de leve no boot do Linux, o bootloader carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
+      en: 'A custom bootloader and the beginnings of a kernel for ARM64, written in Zig. Loosely inspired by how Linux boots, the bootloader loads the kernel, an ELF file, from the /boot folder of the file system.',
     },
     details: [
       {
         title: 'Boot',
         text: {
-          pt: 'Um bootloader UEFI próprio prepara a paginação, carrega o kernel em formato ELF e entrega o controle a ele.',
-          en: 'A custom UEFI bootloader sets up paging, loads the ELF kernel and hands control to it.',
+          pt: 'Bootloader próprio, sem GRUB: lê /boot/kernel, carrega o ELF na memória e entrega o controle ao kernel.',
+          en: 'A custom bootloader, no GRUB: it reads /boot/kernel, loads the ELF into memory and hands control to the kernel.',
+        },
+      },
+      {
+        title: { pt: 'Disco e arquivos', en: 'Disk and files' },
+        text: {
+          pt: 'Driver virtio-blk e leitura de um sistema de arquivos ext2, ambos no bootloader.',
+          en: 'A virtio-blk driver and ext2 file system reading, both in the bootloader.',
         },
       },
       {
         title: { pt: 'Memória', en: 'Memory' },
         text: {
-          pt: 'Gerenciadores de memória física e virtual, paginação e heap do kernel.',
-          en: 'Physical and virtual memory managers, paging and a kernel heap.',
+          pt: 'MMU e paginação, kernel em higher half, alocador buddy e um primeiro heap do kernel.',
+          en: 'MMU and paging, a higher-half kernel, a buddy allocator and a first kernel heap.',
         },
       },
       {
         title: 'Hardware',
         text: {
-          pt: 'Interrupções, leitura das tabelas ACPI, timers por núcleo e suporte a múltiplos núcleos (SMP).',
-          en: 'Interrupts, ACPI table parsing, per-core timers and multi-core (SMP) support.',
+          pt: 'Leitura da Device Tree, tratamento de exceções e saída pela UART.',
+          en: 'Device Tree parsing, exception handling and UART output.',
         },
       },
       {
-        title: { pt: 'Execução', en: 'Execution' },
+        title: { pt: 'Próximos passos', en: 'Next steps' },
         text: {
-          pt: 'Base de threads, troca de contexto, escalonador por núcleo e chamadas de sistema.',
-          en: 'Groundwork for threads, context switching, a per-core scheduler and system calls.',
-        },
-      },
-      {
-        title: { pt: 'De C para Zig', en: 'From C to Zig' },
-        text: {
-          pt: 'O projeto começou em C e foi migrado para Zig, com trechos em Assembly.',
-          en: 'The project started in C and moved to Zig, with some Assembly.',
+          pt: 'Interrupções e timer, multitarefa e userspace. A meta final é um shell simples.',
+          en: 'Interrupts and a timer, multitasking and user space. The final goal is a simple shell.',
         },
       },
       {
         title: { pt: 'Como testar', en: 'Trying it' },
         text: {
-          pt: 'Roda no QEMU com firmware OVMF, com logs pela porta serial. Não exige hardware dedicado.',
-          en: 'Runs on QEMU with OVMF firmware, logging over the serial port. No dedicated hardware needed.',
+          pt: 'Roda no QEMU (máquina virt), com logs pela porta serial. Não exige hardware dedicado.',
+          en: 'Runs on QEMU (virt machine), logging over the serial port. No dedicated hardware needed.',
         },
       },
     ],
-    tags: ['Zig', 'Assembly', 'x86_64', 'UEFI', 'QEMU'],
+    tags: ['Zig', 'Assembly', 'AArch64', 'ELF', 'ext2', 'VirtIO', 'QEMU'],
   },
 ]

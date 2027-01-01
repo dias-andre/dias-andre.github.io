@@ -15,9 +15,9 @@
     "url": "https://github.com/dias-andre/garden",
     "stars": 0,
     "createdAt": "2026-08-31T18:35:40Z",
-    "pushedAt": "2026-12-24T19:57:15Z",
+    "pushedAt": "2026-12-31T20:17:11Z",
     "languages": {
-      "Go": 63395
+      "Go": 75312
     }
   },
   "garden-send": {
@@ -34,23 +34,28 @@
     "url": "https://github.com/dias-andre/beedle-deals",
     "stars": 0,
     "createdAt": "2026-04-30T17:54:55Z",
-    "pushedAt": "2026-12-18T21:21:49Z",
+    "pushedAt": "2026-12-31T23:29:03Z",
     "languages": {
-      "Java": 65227,
-      "Dockerfile": 530,
-      "Shell": 137
+      "Java": 244361,
+      "TypeScript": 85388,
+      "Dockerfile": 1111,
+      "CSS": 968,
+      "Shell": 633,
+      "HTML": 411,
+      "JavaScript": 14
     }
   },
-  "my-own-kernel": {
-    "url": "https://github.com/dias-andre/my-own-kernel",
-    "stars": 10,
-    "createdAt": "2024-05-29T23:15:36Z",
-    "pushedAt": "2026-11-04T19:57:37Z",
+  "aarch64-demo": {
+    "url": "https://github.com/dias-andre/aarch64-demo",
+    "stars": 0,
+    "createdAt": "2026-06-10T17:40:10Z",
+    "pushedAt": "2027-01-01T20:34:07Z",
     "languages": {
-      "Zig": 109496,
-      "Assembly": 4538,
-      "Makefile": 1803,
-      "Linker Script": 452
+      "Zig": 119150,
+      "Assembly": 9586,
+      "Makefile": 3406,
+      "Linker Script": 800,
+      "GDB": 96
     }
   }
 }
