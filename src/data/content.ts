@@ -347,36 +347,36 @@ export const projects: Project[] = [
       {
         title: { pt: 'Disco e arquivos', en: 'Disk and files' },
         text: {
-          pt: 'Driver virtio-blk e leitura de um sistema de arquivos ext2, ambos no bootloader.',
-          en: 'A virtio-blk driver and ext2 file system reading, both in the bootloader.',
+          pt: 'O bootloader tem o próprio driver virtio-blk para ler o disco e interpreta o ext2 para encontrar o arquivo do kernel pelo caminho.',
+          en: 'The bootloader has its own virtio-blk driver to read the disk and parses ext2 to find the kernel file by its path.',
         },
       },
       {
         title: { pt: 'Memória', en: 'Memory' },
         text: {
-          pt: 'MMU e paginação, kernel em higher half, alocador buddy e um primeiro heap do kernel.',
-          en: 'MMU and paging, a higher-half kernel, a buddy allocator and a first kernel heap.',
+          pt: 'Com a MMU ativa, o kernel roda em endereços altos (higher half), com tabelas de página próprias. Um alocador buddy gerencia as páginas físicas, base do primeiro heap.',
+          en: 'With the MMU on, the kernel runs at high addresses (higher half), with its own page tables. A buddy allocator manages physical pages, the base of a first heap.',
         },
       },
       {
         title: 'Hardware',
         text: {
-          pt: 'Leitura da Device Tree, tratamento de exceções e saída pela UART.',
-          en: 'Device Tree parsing, exception handling and UART output.',
+          pt: 'A Device Tree informa quanta memória a máquina tem. Falhas caem em tratadores de exceção, e as mensagens do sistema saem pela porta serial (UART).',
+          en: 'The Device Tree tells how much memory the machine has. Faults land in exception handlers, and system messages go out through the serial port (UART).',
         },
       },
       {
         title: { pt: 'Próximos passos', en: 'Next steps' },
         text: {
-          pt: 'Interrupções e timer, multitarefa e userspace. A meta final é um shell simples.',
-          en: 'Interrupts and a timer, multitasking and user space. The final goal is a simple shell.',
+          pt: 'Primeiro, interrupções e timer. Depois, um heap melhor, multitarefa e programas em userspace, até chegar à meta final: um shell simples.',
+          en: 'First, interrupts and a timer. Then a better heap, multitasking and user space programs, up to the final goal: a simple shell.',
         },
       },
       {
         title: { pt: 'Como testar', en: 'Trying it' },
         text: {
-          pt: 'Roda no QEMU (máquina virt), com logs pela porta serial. Não exige hardware dedicado.',
-          en: 'Runs on QEMU (virt machine), logging over the serial port. No dedicated hardware needed.',
+          pt: 'Um make compila tudo e monta o disco ext2 com o kernel dentro; make run inicia no QEMU. Não exige hardware dedicado.',
+          en: 'One make builds everything and creates the ext2 disk with the kernel inside; make run boots it in QEMU. No dedicated hardware needed.',
         },
       },
     ],
