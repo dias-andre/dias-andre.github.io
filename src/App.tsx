@@ -58,7 +58,7 @@ function Topbar() {
     <header className="topbar">
       <div className="wrap topbar-inner">
         <a className="brand" href="#inicio">
-          André Dias<span aria-hidden="true" />
+          André Dias
         </a>
         <nav id="menu" ref={menu} popover="auto" aria-label={t({ pt: 'Seções', en: 'Sections' })}>
           {sections.map(({ id, nav }) => (
@@ -69,7 +69,7 @@ function Topbar() {
         </nav>
         <a
           className="lang"
-          href={lang === 'pt' ? 'en/' : '../'}
+          href={lang === 'en' ? 'pt/' : '../'}
           hrefLang={lang === 'pt' ? 'en' : 'pt-BR'}
           aria-label={lang === 'pt' ? 'English version' : 'Versão em português'}
         >
@@ -104,33 +104,35 @@ function Page() {
 
       <main id="conteudo" className="wrap">
         <div id="inicio" className="hero">
-          <div>
-            <p className="prompt" aria-hidden="true">
-              whoami
-            </p>
+          <div className="hero-main">
             <h1>
-              {t({ pt: 'Projeto e construo sistemas computacionais, da', en: 'I design and build computer systems, from the' })}{' '}
-              <em className="marked">web</em> {t({ pt: 'ao', en: 'to the' })} <em>kernel</em>.
+              André Dias, <em>{t({ pt: 'estudante de Engenharia da Computação', en: 'Computer Engineering student' })}</em>
             </h1>
             <p className="lead">
               {t({
-                pt: 'Sou o André, estudante de Engenharia da Computação. Gosto de software no geral, da web ao desktop e às ferramentas.',
-                en: 'I am André, a Computer Engineering student. I like software in general, from the web to the desktop and tooling.',
+                pt: 'Projeto e construo sistemas computacionais, da web ao kernel.',
+                en: 'I design and build computer systems, from the web to the kernel.',
               })}
             </p>
-            <p className="place">
-              {t({ pt: 'São Paulo, Brasil. Em busca de estágio em TI.', en: 'São Paulo, Brazil. Looking for an IT internship.' })}
-            </p>
-            <div className="actions">
-              <a className="button button-solid" href="#projetos">
-                {t({ pt: 'Ver projetos', en: 'See projects' })}
-              </a>
-              <a className="button" href={links.github}>
-                GitHub <Arrow />
-              </a>
-            </div>
           </div>
           <GardenFigure />
+          <div className="hero-foot">
+            <ul>
+              <li>{t({ pt: 'Em busca de estágio em TI', en: 'Looking for an IT internship' })}</li>
+              <li>{t({ pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' })}</li>
+            </ul>
+            <ul>
+              {contacts
+                .filter(({ name }) => name === 'GitHub' || name === 'LinkedIn')
+                .map(({ name, href, path, line }) => (
+                  <li key={href}>
+                    <a href={href} aria-label={t(name)}>
+                      <Icon path={path} line={line} />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
         </div>
 
         <Section index={0}>

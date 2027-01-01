@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of André Dias, built with React and Vite and prerendered to static HTML. The page is available in Portuguese (`/`) and English (`/en/`).
+Personal portfolio of André Dias, built with React and Vite and prerendered to static HTML. The page is available in English (`/`) and Portuguese (`/pt/`).
 
 ## Development
 

@@ -9,12 +9,12 @@ export const links = {
 
 export const about: Text[] = [
   {
-    pt: 'Sou desenvolvedor de software, com ênfase no back-end, e estudante de Engenharia da Computação. Procuro um estágio na área de TI.',
-    en: 'I am a software developer with a focus on the back end, and a Computer Engineering student. I am looking for an internship in IT.',
+    pt: 'Sou desenvolvedor de software e estudante de Engenharia da Computação. Procuro um estágio na área de TI.',
+    en: 'I am a software developer and a Computer Engineering student. I am looking for an internship in IT.',
   },
   {
-    pt: 'No back-end, construo APIs REST em Java com Spring Boot e em Go, com autenticação, bancos relacionais e não relacionais e deploy em ambiente cloud.',
-    en: 'On the back end, I build REST APIs in Java with Spring Boot and in Go, with authentication, relational and non-relational databases and cloud deployment.',
+    pt: 'Gosto de software no geral: aplicações web, APIs, ferramentas de linha de comando e bibliotecas, com autenticação, bancos de dados e deploy em nuvem.',
+    en: 'I like software in general: web applications, APIs, command-line tools and libraries, with authentication, databases and cloud deployment.',
   },
   {
     pt: 'Também tenho muito interesse em sistemas e programação de baixo nível, um hobby em que hoje não consigo investir tanto quanto gostaria.',
@@ -27,33 +27,82 @@ export const about: Text[] = [
 ]
 
 type Milestone = {
-  year: string
+  period: Text
+  current?: boolean
   title: Text
-  detail?: Text
+  place?: Text
+  items?: Text[]
+  /** Subsections stacked under the items, such as a project led during the course. */
+  topics?: { title: Text; items: Text[] }[]
   awards?: { prizes: Text[]; project: string; summary: Text }[]
 }
 
-/** Oldest first; each year appears once. */
+/** In the order shown: newest first. */
 export const history: Milestone[] = [
   {
-    year: '2021',
-    title: { pt: 'Primeiros passos', en: 'First steps' },
-    detail: {
-      pt: 'Comecei a estudar desenvolvimento com os Nanocourses da FIAP.',
-      en: 'I started studying software development with FIAP Nanocourses.',
-    },
+    period: '2027 – 2031',
+    title: { pt: 'Engenharia da Computação', en: 'Computer Engineering' },
+    place: { pt: 'na Universidade São Judas Tadeu', en: 'at Universidade São Judas Tadeu' },
+    items: [{ pt: 'Ingresso na graduação.', en: 'Enrolled in the degree.' }],
   },
   {
-    year: '2023',
-    title: { pt: 'Entrada na ETEC', en: 'Joined ETEC' },
-    detail: {
-      pt: 'Curso técnico em Desenvolvimento de Sistemas na ETEC de Taboão da Serra, onde também fui monitor da área.',
-      en: 'Technical degree in Systems Development at ETEC de Taboão da Serra, where I was also a teaching assistant.',
-    },
+    period: { pt: '2026 – atual', en: '2026 – present' },
+    current: true,
+    title: { pt: 'Jovem Aprendiz Operacional', en: 'Operations Apprentice' },
+    place: { pt: 'na Interfile', en: 'at Interfile' },
+    items: [
+      {
+        pt: 'Atuo nas operações do Itaú Unibanco, pela Interfile Serviços de BPO, apoiando rotinas de back office.',
+        en: 'I work on Itaú Unibanco operations, through Interfile Serviços de BPO, supporting back-office routines.',
+      },
+      {
+        pt: 'Análise de contratos de crédito consignado.',
+        en: 'Analysis of payroll loan contracts.',
+      },
+      {
+        pt: 'Contribuo com a organização e a qualidade das entregas nas operações bancárias.',
+        en: 'I contribute to the organization and quality of deliveries in banking operations.',
+      },
+    ],
   },
   {
-    year: '2025',
-    title: { pt: 'Premiações', en: 'Awards' },
+    period: '2023 – 2025',
+    title: { pt: 'Desenvolvimento de Sistemas', en: 'Systems Development' },
+    place: { pt: 'na ETEC de Taboão da Serra', en: 'at ETEC de Taboão da Serra' },
+    items: [
+      {
+        pt: 'Minha primeira experiência acadêmica em tecnologia, no curso técnico integrado ao Ensino Médio (equivalente ao High School).',
+        en: 'My first academic experience in technology, in a technical program integrated with high school.',
+      },
+      {
+        pt: 'Aprofundei lógica e linguagens de programação, com destaque para a metodologia da escola, baseada em projetos interdisciplinares.',
+        en: 'I deepened my knowledge of programming logic and programming languages, with a highlight on the school methodology of interdisciplinary projects.',
+      },
+    ],
+    // Written in STAR order: situation, task, action and result.
+    topics: [
+      {
+        title: { pt: 'Monitoria voluntária', en: 'Volunteer teaching assistance' },
+        items: [
+          {
+            pt: 'Projeto totalmente voluntário na própria ETEC, coordenado por mim e mais 4 alunos.',
+            en: 'A fully volunteer project at ETEC itself, coordinated by me and 4 other students.',
+          },
+          {
+            pt: 'Meu papel era ensinar fundamentos de desenvolvimento a uma turma de cerca de 10 alunos.',
+            en: 'My role was to teach development fundamentals to a group of about 10 students.',
+          },
+          {
+            pt: 'Ministrei aulas em um laboratório da escola sobre lógica de programação, modelagem de dados e boas práticas de desenvolvimento de software.',
+            en: 'I taught classes in a school lab on programming logic, data modeling and good software development practices.',
+          },
+          {
+            pt: 'Em cerca de 6 meses, formamos novos monitores, que deram continuidade ao projeto nos anos seguintes.',
+            en: 'In about 6 months, we trained new teaching assistants, who carried the project on in the following years.',
+          },
+        ],
+      },
+    ],
     awards: [
       {
         prizes: [
@@ -77,20 +126,23 @@ export const history: Milestone[] = [
     ],
   },
   {
-    year: '2026',
-    title: { pt: 'Primeiro trabalho', en: 'First job' },
-    detail: {
-      pt: 'Jovem Aprendiz na Interfile, terceirizada que atende as operações do Itaú Unibanco.',
-      en: 'Apprentice at Interfile, a contractor serving Itaú Unibanco operations.',
-    },
-  },
-  {
-    year: '2027',
-    title: { pt: 'Engenharia da Computação', en: 'Computer Engineering' },
-    detail: {
-      pt: 'Ingresso na Universidade São Judas Tadeu.',
-      en: 'Enrolled at Universidade São Judas Tadeu.',
-    },
+    period: '2021',
+    title: { pt: 'Onde tudo começou', en: 'Where it all started' },
+    place: { pt: 'nos Nanocourses da FIAP', en: 'with FIAP Nanocourses' },
+    items: [
+      {
+        pt: 'Por volta dos 15 anos, antes mesmo de entrar no Ensino Médio, dei o meu primeiro start na programação com os Nanocourses, cursos gratuitos da FIAP.',
+        en: 'At around 15, before even starting high school, I made my first start in programming with FIAP Nanocourses, which are free courses.',
+      },
+      {
+        pt: 'Estudava por conta própria: lia as apostilas e colocava o conteúdo em prática programando em Python.',
+        en: 'I studied on my own: I read the course handouts and put them into practice by programming in Python.',
+      },
+      {
+        pt: 'Foi o primeiro contato que despertou a vontade de seguir na tecnologia e me levou, depois, ao curso técnico.',
+        en: 'It was the first contact that made me want to follow a path in technology and later led me to the technical program.',
+      },
+    ],
   },
 ]
 

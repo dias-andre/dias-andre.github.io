@@ -12,21 +12,21 @@ export function useLang() {
   return { lang, t: (text: Text) => (typeof text === 'string' ? text : text[lang]) }
 }
 
-/** The English page lives in /en/; everything else is Portuguese. */
-export const langFromPath = (path: string): Lang => (/\/en(\/(index\.html)?)?$/.test(path) ? 'en' : 'pt')
+/** The Portuguese page lives in /pt/; everything else is English. */
+export const langFromPath = (path: string): Lang => (/\/pt(\/(index\.html)?)?$/.test(path) ? 'pt' : 'en')
 
 export const meta: Record<Lang, { locale: string; title: string; description: string; summary: string }> = {
   pt: {
     locale: 'pt-BR',
     title: 'André Dias | Desenvolvedor de software',
     description:
-      'André Dias, desenvolvedor de software (Java, Spring Boot e Go) e estudante de Engenharia da Computação em São Paulo. Em busca de estágio.',
+      'André Dias, desenvolvedor de software e estudante de Engenharia da Computação em São Paulo. Em busca de estágio.',
     summary: 'Desenvolvedor de software.',
   },
   en: {
     locale: 'en',
     title: 'André Dias | Software developer',
-    description: 'André Dias, software developer (Java, Spring Boot and Go) and Computer Engineering student in São Paulo, Brazil. Looking for an internship.',
+    description: 'André Dias, software developer and Computer Engineering student in São Paulo, Brazil. Looking for an internship.',
     summary: 'Software developer.',
   },
 }
