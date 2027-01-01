@@ -330,18 +330,18 @@ export const projects: Project[] = [
     tags: ['Java', 'Spring Boot', { pt: 'API REST', en: 'REST API' }, 'Discord', 'Docker'],
   },
   {
-    title: 'AArch64 Demo',
+    title: 'aarch64-demo',
     repo: 'aarch64-demo',
     description: {
-      pt: 'Bootloader próprio e o começo de um kernel para ARM64, escritos em Zig. Inspirado de leve no boot do Linux, o bootloader carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
-      en: 'A custom bootloader and the beginnings of a kernel for ARM64, written in Zig. Loosely inspired by how Linux boots, the bootloader loads the kernel, an ELF file, from the /boot folder of the file system.',
+      pt: 'Bootloader próprio e o começo de um kernel para ARM64, escritos em Zig.',
+      en: 'A custom bootloader and the beginnings of a kernel for ARM64, written in Zig.',
     },
     details: [
       {
         title: 'Boot',
         text: {
-          pt: 'Bootloader próprio, sem GRUB: lê /boot/kernel, carrega o ELF na memória e entrega o controle ao kernel.',
-          en: 'A custom bootloader, no GRUB: it reads /boot/kernel, loads the ELF into memory and hands control to the kernel.',
+          pt: 'Bootloader próprio, sem GRUB. Inspirado de leve no boot do Linux, ele carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
+          en: 'A custom bootloader, no GRUB. Loosely inspired by how Linux boots, it loads the kernel, an ELF file, from the /boot folder of the file system.',
         },
       },
       {
