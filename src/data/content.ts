@@ -333,15 +333,15 @@ export const projects: Project[] = [
     title: 'aarch64-demo',
     repo: 'aarch64-demo',
     description: {
-      pt: 'Bootloader próprio e o começo de um kernel para ARM64, escritos em Zig.',
-      en: 'A custom bootloader and the beginnings of a kernel for ARM64, written in Zig.',
+      pt: 'Bootloader próprio e o começo de um kernel para ARM64, escritos em Zig. O boot é levemente inspirado no do Linux.',
+      en: 'A custom bootloader and the beginnings of a kernel for ARM64, written in Zig. The boot process is loosely inspired by Linux.',
     },
     details: [
       {
         title: 'Boot',
         text: {
-          pt: 'Bootloader próprio, sem GRUB. Inspirado de leve no boot do Linux, ele carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
-          en: 'A custom bootloader, no GRUB. Loosely inspired by how Linux boots, it loads the kernel, an ELF file, from the /boot folder of the file system.',
+          pt: 'Bootloader próprio, sem GRUB. Como no Linux, em que o kernel fica em /boot, ele carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
+          en: 'A custom bootloader, no GRUB. As in Linux, where the kernel lives in /boot, it loads the kernel, an ELF file, from the /boot folder of the file system.',
         },
       },
       {
