@@ -340,8 +340,8 @@ export const projects: Project[] = [
       {
         title: 'Boot',
         text: {
-          pt: 'Bootloader próprio, sem GRUB. Como no Linux, em que o kernel fica em /boot, ele carrega o kernel, um arquivo ELF, da pasta /boot do sistema de arquivos.',
-          en: 'A custom bootloader, no GRUB. As in Linux, where the kernel lives in /boot, it loads the kernel, an ELF file, from the /boot folder of the file system.',
+          pt: 'Como no Linux, o kernel fica na pasta /boot. Um bootloader próprio, sem GRUB, lê esse arquivo ELF, carrega na memória e passa o controle para ele.',
+          en: 'As in Linux, the kernel lives in the /boot folder. A custom bootloader, no GRUB, reads that ELF file, loads it into memory and hands control to it.',
         },
       },
       {
